@@ -1,0 +1,548 @@
+{
+  "info": {
+    "_postman_id": "34f5dd31-1f67-499f-ab09-bea5dadc063b",
+    "name": "nutri app collection",
+    "schema": "https://schema.getpostman.com/json/collection/v2.1.0/collection.json",
+    "_exporter_id": "51396763",
+    "_collection_link": "https://go.postman.co/collection/51396763-34f5dd31-1f67-499f-ab09-bea5dadc063b?source=collection_link"
+  },
+  "item": [
+    {
+      "name": "login happy path",
+      "event": [
+        {
+          "listen": "test",
+          "script": {
+            "exec": [
+              "pm.test(\"Status code is 200\", function () {",
+              "    pm.response.to.have.status(200);",
+              "});",
+              "",
+              "pm.test(\"Response contains id and all fields\", function () {",
+              "    const jsonData = pm.response.json();",
+              "    pm.expect(jsonData.user).to.have.property(\"id\");",
+              "    pm.expect(jsonData.user).to.have.property(\"firstName\");",
+              "    pm.expect(jsonData.user).to.have.property(\"lastName\");",
+              "    pm.expect(jsonData.user).to.have.property(\"email\");",
+              "    pm.expect(jsonData.user).to.have.property(\"nationality\");",
+              "    pm.expect(jsonData.user).to.have.property(\"phone\");",
+              "    pm.expect(jsonData.user).to.have.property(\"password\");",
+              "    pm.expect(jsonData.user).to.have.property(\"createdAt\");",
+              "});"
+            ],
+            "type": "text/javascript",
+            "packages": {},
+            "requests": {}
+          }
+        }
+      ],
+      "request": {
+        "method": "POST",
+        "header": [
+          {
+            "key": "Content-Type",
+            "value": "application/json",
+            "type": "text"
+          }
+        ],
+        "body": {
+          "mode": "raw",
+          "raw": "{\n    \"email\": \"test@nutriapp.com\",\n    \"password\": \"nutriapp123\"\n}",
+          "options": {
+            "raw": {
+              "language": "json"
+            }
+          }
+        },
+        "url": {
+          "raw": "{{url}}api/login",
+          "host": [
+            "{{url}}api"
+          ],
+          "path": [
+            "login"
+          ],
+          "query": [
+            {
+              "key": "email",
+              "value": "test@nutriapp.com",
+              "disabled": true
+            },
+            {
+              "key": "password",
+              "value": "nutriapp123",
+              "disabled": true
+            }
+          ]
+        }
+      },
+      "response": []
+    },
+    {
+      "name": "view all dishes",
+      "event": [
+        {
+          "listen": "test",
+          "script": {
+            "exec": [
+              "pm.test(\"Status code is 200\", function () {",
+              "    pm.response.to.have.status(200);",
+              "});",
+              "pm.test(\"Content-Type es JSON\", () => {",
+              "    pm.response.to.have.header(\"Content-Type\", \"application/json\");",
+              "});",
+              "pm.test(\"The response is an object\", () => {",
+              "    const jsonData = pm.response.json();",
+              "    pm.expect(jsonData).to.be.an(\"object\");",
+              "});",
+              "",
+              "pm.test(\"Exist the property dishes\", () => {",
+              "    const jsonData = pm.response.json();",
+              "    pm.expect(jsonData).to.have.property(\"dishes\");",
+              "});",
+              "",
+              "pm.test(\"dishes is an array\", () => {",
+              "    const jsonData = pm.response.json();",
+              "    pm.expect(jsonData.dishes).to.be.an(\"array\");",
+              "});",
+              ""
+            ],
+            "type": "text/javascript",
+            "packages": {},
+            "requests": {}
+          }
+        }
+      ],
+      "request": {
+        "method": "GET",
+        "header": [
+          {
+            "key": "Content-Type",
+            "value": "application/json",
+            "type": "text"
+          }
+        ],
+        "body": {
+          "mode": "raw",
+          "raw": "",
+          "options": {
+            "raw": {
+              "language": "json"
+            }
+          }
+        },
+        "url": {
+          "raw": "{{url}}api/dishes",
+          "host": [
+            "{{url}}api"
+          ],
+          "path": [
+            "dishes"
+          ]
+        },
+        "description": "This is a GET request and it is used to \"get\" data from an endpoint. There is no request body for a GET request, but you can use query parameters to help specify the resource you want data on (e.g., in this request, we have `id=1`).\n\nA successful GET response will have a `200 OK` status, and should include some kind of response body - for example, HTML web content or JSON data."
+      },
+      "response": []
+    },
+    {
+      "name": "view individual dish",
+      "event": [
+        {
+          "listen": "test",
+          "script": {
+            "exec": [
+              "pm.test(\"Status code is 200\", function () {",
+              "    pm.response.to.have.status(200);",
+              "});",
+              "pm.test(\"Content-Type es JSON\", () => {",
+              "    pm.response.to.have.header(\"Content-Type\", \"application/json\");",
+              "});",
+              "const jsonData = pm.response.json();",
+              "pm.test(\"Validate dish object\", () => {",
+              "    pm.expect(jsonData.dish).to.have.property(\"id\");",
+              "    pm.expect(jsonData.dish).to.have.property(\"name\");",
+              "    pm.expect(jsonData.dish).to.have.property(\"description\");",
+              "    pm.expect(jsonData.dish).to.have.property(\"quickPrep\");",
+              "    pm.expect(jsonData.dish).to.have.property(\"prepTime\");",
+              "    pm.expect(jsonData.dish).to.have.property(\"cookTime\");",
+              "    pm.expect(jsonData.dish).to.have.property(\"imageUrl\");",
+              "    pm.expect(jsonData.dish).to.have.property(\"steps\");",
+              "    pm.expect(jsonData.dish).to.have.property(\"calories\");",
+              "    pm.expect(jsonData.dish).to.have.property(\"userId\");",
+              "    pm.expect(jsonData.dish).to.have.property(\"createdAt\");",
+              "});"
+            ],
+            "type": "text/javascript",
+            "packages": {},
+            "requests": {}
+          }
+        }
+      ],
+      "request": {
+        "method": "GET",
+        "header": [
+          {
+            "key": "Content-Type",
+            "value": "application/json",
+            "type": "text"
+          }
+        ],
+        "body": {
+          "mode": "raw",
+          "raw": "",
+          "options": {
+            "raw": {
+              "language": "json"
+            }
+          }
+        },
+        "url": {
+          "raw": "{{url}}api/dishes/{{id}}",
+          "host": [
+            "{{url}}api"
+          ],
+          "path": [
+            "dishes",
+            "{{id}}"
+          ]
+        },
+        "description": "This is a GET request and it is used to \"get\" data from an endpoint. There is no request body for a GET request, but you can use query parameters to help specify the resource you want data on (e.g., in this request, we have `id=1`).\n\nA successful GET response will have a `200 OK` status, and should include some kind of response body - for example, HTML web content or JSON data."
+      },
+      "response": []
+    },
+    {
+      "name": "add individual dish",
+      "event": [
+        {
+          "listen": "test",
+          "script": {
+            "exec": [
+              "pm.test(\"Status code is 200\", function () {",
+              "    pm.response.to.have.status(200);",
+              "});",
+              "",
+              "// get the body in JSON format",
+              "const response = pm.response.json();",
+              "",
+              "//Save the id created",
+              "pm.environment.set(\"dish_id\", response.dish.id);",
+              "",
+              "pm.test(\"Content-Type es JSON\", () => {",
+              "    pm.response.to.have.header(\"Content-Type\", \"application/json\");",
+              "});",
+              "",
+              "pm.test(\"Validate dish object\", () => {",
+              "    pm.expect(response.dish).to.have.property(\"id\");",
+              "    pm.expect(response.dish).to.have.property(\"name\");",
+              "    pm.expect(response.dish).to.have.property(\"description\");",
+              "    pm.expect(response.dish).to.have.property(\"quickPrep\");",
+              "    pm.expect(response.dish).to.have.property(\"prepTime\");",
+              "    pm.expect(response.dish).to.have.property(\"cookTime\");",
+              "    pm.expect(response.dish).to.have.property(\"imageUrl\");",
+              "    pm.expect(response.dish).to.have.property(\"steps\");",
+              "    pm.expect(response.dish).to.have.property(\"calories\");",
+              "    pm.expect(response.dish).to.have.property(\"userId\");",
+              "    pm.expect(response.dish).to.have.property(\"createdAt\");",
+              "});"
+            ],
+            "type": "text/javascript",
+            "packages": {},
+            "requests": {}
+          }
+        }
+      ],
+      "request": {
+        "method": "POST",
+        "header": [
+          {
+            "key": "Accept",
+            "value": "*/*"
+          },
+          {
+            "key": "Accept-Language",
+            "value": "en-US,en;q=0.9,es;q=0.8"
+          },
+          {
+            "key": "Connection",
+            "value": "keep-alive"
+          },
+          {
+            "key": "Content-Type",
+            "value": "application/json"
+          },
+          {
+            "key": "Origin",
+            "value": "http://localhost:3000"
+          },
+          {
+            "key": "Referer",
+            "value": "http://localhost:3000/dishes/new"
+          },
+          {
+            "key": "Sec-Fetch-Dest",
+            "value": "empty"
+          },
+          {
+            "key": "Sec-Fetch-Mode",
+            "value": "cors"
+          },
+          {
+            "key": "Sec-Fetch-Site",
+            "value": "same-origin"
+          },
+          {
+            "key": "User-Agent",
+            "value": "Mozilla/5.0 (Macintosh; Intel Mac OS X 10_15_7) AppleWebKit/537.36 (KHTML, like Gecko) Chrome/144.0.0.0 Safari/537.36"
+          },
+          {
+            "key": "sec-ch-ua",
+            "value": "\"Not(A:Brand\";v=\"8\", \"Chromium\";v=\"144\", \"Google Chrome\";v=\"144\""
+          },
+          {
+            "key": "sec-ch-ua-mobile",
+            "value": "?0"
+          },
+          {
+            "key": "sec-ch-ua-platform",
+            "value": "\"macOS\""
+          },
+          {
+            "key": "Cookie",
+            "value": "__next_hmr_refresh_hash__=43; session=1"
+          }
+        ],
+        "body": {
+          "mode": "raw",
+          "raw": "{\n  \"name\": \"Fresas con Crema\",\n  \"description\": \"Una deliciosa receta de fresas con crema\",\n  \"quickPrep\": true,\n  \"prepTime\": 10,\n  \"cookTime\": 0,\n  \"calories\": 1200,\n  \"steps\": [\n    \"Lavar y picar las fresas en rebanadas pequeñas\",\n    \"Agregar en un recipiente las fresas y una media crema Lala (bote estándar)\",\n    \"Agregar un bote de crema suiza\",\n    \"Agregar un bote de leche condensada (La Lechera)\",\n    \"Mezclar todos los ingredientes\",\n    \"Servir en un vaso y acompañar con crema batida\"\n  ]\n}\n",
+          "options": {
+            "raw": {
+              "language": "json"
+            }
+          }
+        },
+        "url": {
+          "raw": "{{url}}api/dishes",
+          "host": [
+            "{{url}}api"
+          ],
+          "path": [
+            "dishes"
+          ]
+        },
+        "description": "Generated from cURL: curl 'http://localhost:3000/api/dishes' \\\n  -H 'Accept: */*' \\\n  -H 'Accept-Language: en-US,en;q=0.9,es;q=0.8' \\\n  -H 'Connection: keep-alive' \\\n  -H 'Content-Type: application/json' \\\n  -b '__next_hmr_refresh_hash__=43; session=1' \\\n  -H 'Origin: http://localhost:3000' \\\n  -H 'Referer: http://localhost:3000/dishes/new' \\\n  -H 'Sec-Fetch-Dest: empty' \\\n  -H 'Sec-Fetch-Mode: cors' \\\n  -H 'Sec-Fetch-Site: same-origin' \\\n  -H 'User-Agent: Mozilla/5.0 (Macintosh; Intel Mac OS X 10_15_7) AppleWebKit/537.36 (KHTML, like Gecko) Chrome/144.0.0.0 Safari/537.36' \\\n  -H 'sec-ch-ua: \"Not(A:Brand\";v=\"8\", \"Chromium\";v=\"144\", \"Google Chrome\";v=\"144\"' \\\n  -H 'sec-ch-ua-mobile: ?0' \\\n  -H 'sec-ch-ua-platform: \"macOS\"' \\\n  --data-raw '{\"name\":\"Fresas con Crema\",\"description\":\"una deliciosa receta de fresas con crema\",\"quickPrep\":true,\"prepTime\":10,\"cookTime\":0,\"imageUrl\":\"https://lasoleta.com/recetas-dulces/postres/fresas-con-crema/\",\"calories\":1200,\"steps\":[\"Lavar y picar las fresas en rebanadas pequeñas\",\"Agregar en un recipiente las fresas y una media crema lala, el bote estandar\",\"Agregar un bote de crema suiza\",\"Agregar un bote de lechera\",\"mezclar todos los ingredientes\",\"Servir en un vaso y puede acompañar con crema batida\"]}'"
+      },
+      "response": []
+    },
+    {
+      "name": "edit an individual dish",
+      "event": [
+        {
+          "listen": "test",
+          "script": {
+            "exec": [
+              "pm.test(\"Status code is 200\", function () {",
+              "    pm.response.to.have.status(200);",
+              "});",
+              "",
+              "pm.test(\"Content-Type es JSON\", () => {",
+              "    pm.response.to.have.header(\"Content-Type\", \"application/json\");",
+              "});",
+              "",
+              "const jsonData = pm.response.json();",
+              "pm.test(\"Validate dish object\", () => {",
+              "    pm.expect(jsonData.dish).to.have.property(\"id\");",
+              "    pm.expect(jsonData.dish).to.have.property(\"name\");",
+              "    pm.expect(jsonData.dish).to.have.property(\"description\");",
+              "    pm.expect(jsonData.dish).to.have.property(\"quickPrep\");",
+              "    pm.expect(jsonData.dish).to.have.property(\"prepTime\");",
+              "    pm.expect(jsonData.dish).to.have.property(\"cookTime\");",
+              "    pm.expect(jsonData.dish).to.have.property(\"imageUrl\");",
+              "    pm.expect(jsonData.dish).to.have.property(\"steps\");",
+              "    pm.expect(jsonData.dish).to.have.property(\"calories\");",
+              "    pm.expect(jsonData.dish).to.have.property(\"userId\");",
+              "    pm.expect(jsonData.dish).to.have.property(\"createdAt\");",
+              "});"
+            ],
+            "type": "text/javascript",
+            "packages": {},
+            "requests": {}
+          }
+        }
+      ],
+      "request": {
+        "method": "PUT",
+        "header": [
+          {
+            "key": "Accept",
+            "value": "*/*"
+          },
+          {
+            "key": "Accept-Language",
+            "value": "en-US,en;q=0.9,es;q=0.8"
+          },
+          {
+            "key": "Connection",
+            "value": "keep-alive"
+          },
+          {
+            "key": "Content-Type",
+            "value": "application/json"
+          },
+          {
+            "key": "Origin",
+            "value": "http://localhost:3000"
+          },
+          {
+            "key": "Referer",
+            "value": "http://localhost:3000/dishes/10"
+          },
+          {
+            "key": "Sec-Fetch-Dest",
+            "value": "empty"
+          },
+          {
+            "key": "Sec-Fetch-Mode",
+            "value": "cors"
+          },
+          {
+            "key": "Sec-Fetch-Site",
+            "value": "same-origin"
+          },
+          {
+            "key": "User-Agent",
+            "value": "Mozilla/5.0 (Macintosh; Intel Mac OS X 10_15_7) AppleWebKit/537.36 (KHTML, like Gecko) Chrome/144.0.0.0 Safari/537.36"
+          },
+          {
+            "key": "sec-ch-ua",
+            "value": "\"Not(A:Brand\";v=\"8\", \"Chromium\";v=\"144\", \"Google Chrome\";v=\"144\""
+          },
+          {
+            "key": "sec-ch-ua-mobile",
+            "value": "?0"
+          },
+          {
+            "key": "sec-ch-ua-platform",
+            "value": "\"macOS\""
+          },
+          {
+            "key": "Cookie",
+            "value": "__next_hmr_refresh_hash__=43; session=1"
+          }
+        ],
+        "body": {
+          "mode": "raw",
+          "raw": "{\n  \"name\": \"Fresas con Crema\",\n  \"description\": \"Una deliciosa receta de fresas con crema\",\n  \"quickPrep\": true,\n  \"prepTime\": 10,\n  \"cookTime\": 0,\n  \"imageUrl\": null,\n  \"steps\": [\n    \"Lavar y picar las fresas en rebanadas pequeñas\",\n    \"Agregar en un recipiente las fresas y una media crema Lala (bote estándar)\",\n    \"Agregar un bote de crema suiza\",\n    \"Agregar un bote de leche condensada (La Lechera)\",\n    \"Mezclar todos los ingredientes\"\n  ]\n}\n",
+          "options": {
+            "raw": {
+              "language": "json"
+            }
+          }
+        },
+        "url": {
+          "raw": "{{url}}api/dishes/{{dish_id}}",
+          "host": [
+            "{{url}}api"
+          ],
+          "path": [
+            "dishes",
+            "{{dish_id}}"
+          ]
+        },
+        "description": "Generated from cURL: curl 'http://localhost:3000/api/dishes/10' \\\n  -X 'PUT' \\\n  -H 'Accept: */*' \\\n  -H 'Accept-Language: en-US,en;q=0.9,es;q=0.8' \\\n  -H 'Connection: keep-alive' \\\n  -H 'Content-Type: application/json' \\\n  -b '__next_hmr_refresh_hash__=43; session=1' \\\n  -H 'Origin: http://localhost:3000' \\\n  -H 'Referer: http://localhost:3000/dishes/10' \\\n  -H 'Sec-Fetch-Dest: empty' \\\n  -H 'Sec-Fetch-Mode: cors' \\\n  -H 'Sec-Fetch-Site: same-origin' \\\n  -H 'User-Agent: Mozilla/5.0 (Macintosh; Intel Mac OS X 10_15_7) AppleWebKit/537.36 (KHTML, like Gecko) Chrome/144.0.0.0 Safari/537.36' \\\n  -H 'sec-ch-ua: \"Not(A:Brand\";v=\"8\", \"Chromium\";v=\"144\", \"Google Chrome\";v=\"144\"' \\\n  -H 'sec-ch-ua-mobile: ?0' \\\n  -H 'sec-ch-ua-platform: \"macOS\"' \\\n  --data-raw '{\"id\":10,\"name\":\"Fresas con Crema\",\"description\":\"una deliciosa receta de fresas con crema\",\"quickPrep\":true,\"prepTime\":10,\"cookTime\":0,\"imageUrl\":null,\"steps\":[\"Lavar y picar las fresas en rebanadas pequeñas\",\"Agregar en un recipiente las fresas y una media crema lala, el bote estandar\",\"Agregar un bote de crema suiza\",\"Agregar un bote de lechera\",\"mezclar todos los ingredientes\"],\"calories\":1200,\"userId\":1,\"createdAt\":\"2026-02-13T20:32:27.708Z\"}'"
+      },
+      "response": []
+    },
+    {
+      "name": "delete an individual dish",
+      "event": [
+        {
+          "listen": "test",
+          "script": {
+            "exec": [
+              "pm.test(\"Status code is 200\", function () {",
+              "    pm.response.to.have.status(200);",
+              "});",
+              "const jsonData = pm.response.json();",
+              "pm.test(\"Validate success response\", () => {",
+              "    pm.expect(jsonData).to.have.property(\"success\");",
+              "});"
+            ],
+            "type": "text/javascript",
+            "packages": {},
+            "requests": {}
+          }
+        }
+      ],
+      "request": {
+        "method": "DELETE",
+        "header": [
+          {
+            "key": "Accept",
+            "value": "*/*"
+          },
+          {
+            "key": "Accept-Language",
+            "value": "en-US,en;q=0.9,es;q=0.8"
+          },
+          {
+            "key": "Connection",
+            "value": "keep-alive"
+          },
+          {
+            "key": "Origin",
+            "value": "http://localhost:3000"
+          },
+          {
+            "key": "Referer",
+            "value": "http://localhost:3000/dishes"
+          },
+          {
+            "key": "Sec-Fetch-Dest",
+            "value": "empty"
+          },
+          {
+            "key": "Sec-Fetch-Mode",
+            "value": "cors"
+          },
+          {
+            "key": "Sec-Fetch-Site",
+            "value": "same-origin"
+          },
+          {
+            "key": "User-Agent",
+            "value": "Mozilla/5.0 (Macintosh; Intel Mac OS X 10_15_7) AppleWebKit/537.36 (KHTML, like Gecko) Chrome/144.0.0.0 Safari/537.36"
+          },
+          {
+            "key": "sec-ch-ua",
+            "value": "\"Not(A:Brand\";v=\"8\", \"Chromium\";v=\"144\", \"Google Chrome\";v=\"144\""
+          },
+          {
+            "key": "sec-ch-ua-mobile",
+            "value": "?0"
+          },
+          {
+            "key": "sec-ch-ua-platform",
+            "value": "\"macOS\""
+          },
+          {
+            "key": "Cookie",
+            "value": "__next_hmr_refresh_hash__=43; session=1"
+          }
+        ],
+        "url": {
+          "raw": "{{url}}/api/dishes/{{dish_id}}",
+          "host": [
+            "{{url}}"
+          ],
+          "path": [
+            "api",
+            "dishes",
+            "{{dish_id}}"
+          ]
+        },
+        "description": "Generated from cURL: curl 'http://localhost:3000/api/dishes/10' \\\n  -X 'DELETE' \\\n  -H 'Accept: */*' \\\n  -H 'Accept-Language: en-US,en;q=0.9,es;q=0.8' \\\n  -H 'Connection: keep-alive' \\\n  -b '__next_hmr_refresh_hash__=43; session=1' \\\n  -H 'Origin: http://localhost:3000' \\\n  -H 'Referer: http://localhost:3000/dishes' \\\n  -H 'Sec-Fetch-Dest: empty' \\\n  -H 'Sec-Fetch-Mode: cors' \\\n  -H 'Sec-Fetch-Site: same-origin' \\\n  -H 'User-Agent: Mozilla/5.0 (Macintosh; Intel Mac OS X 10_15_7) AppleWebKit/537.36 (KHTML, like Gecko) Chrome/144.0.0.0 Safari/537.36' \\\n  -H 'sec-ch-ua: \"Not(A:Brand\";v=\"8\", \"Chromium\";v=\"144\", \"Google Chrome\";v=\"144\"' \\\n  -H 'sec-ch-ua-mobile: ?0' \\\n  -H 'sec-ch-ua-platform: \"macOS\"'"
+      },
+      "response": []
+    }
+  ]
+}

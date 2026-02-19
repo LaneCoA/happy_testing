@@ -1,0 +1,430 @@
+{
+  "info": {
+    "_postman_id": "954a8fcb-2b5d-4ea6-be6e-813bf63ca83b",
+    "name": "register collection",
+    "schema": "https://schema.getpostman.com/json/collection/v2.1.0/collection.json",
+    "_exporter_id": "51396763",
+    "_collection_link": "https://go.postman.co/collection/51396763-954a8fcb-2b5d-4ea6-be6e-813bf63ca83b?source=collection_link"
+  },
+  "item": [
+    {
+      "name": "register happy path",
+      "event": [
+        {
+          "listen": "test",
+          "script": {
+            "exec": [
+              "pm.test(\"Status code is 200\", function () {",
+              "    pm.response.to.have.status(200);",
+              "});",
+              "",
+              "pm.test(\"Response contains id and all information\", function () {",
+              "    const jsonData = pm.response.json();",
+              "    pm.expect(jsonData.user).to.have.property(\"id\");",
+              "    pm.expect(jsonData.user).to.have.property(\"firstName\");",
+              "    pm.expect(jsonData.user).to.have.property(\"lastName\");",
+              "    pm.expect(jsonData.user).to.have.property(\"email\");",
+              "    pm.expect(jsonData.user).to.have.property(\"nationality\");",
+              "    pm.expect(jsonData.user).to.have.property(\"phone\");",
+              "    pm.expect(jsonData.user).to.have.property(\"password\");",
+              "    pm.expect(jsonData.user).to.have.property(\"createdAt\");",
+              "});"
+            ],
+            "type": "text/javascript",
+            "packages": {},
+            "requests": {}
+          }
+        }
+      ],
+      "request": {
+        "method": "POST",
+        "header": [
+          {
+            "key": "Accept",
+            "value": "*/*"
+          },
+          {
+            "key": "Accept-Language",
+            "value": "en-US,en;q=0.9"
+          },
+          {
+            "key": "Connection",
+            "value": "keep-alive"
+          },
+          {
+            "key": "Content-Type",
+            "value": "application/json"
+          },
+          {
+            "key": "Origin",
+            "value": "http://localhost:3000"
+          },
+          {
+            "key": "Referer",
+            "value": "http://localhost:3000/register"
+          },
+          {
+            "key": "Sec-Fetch-Dest",
+            "value": "empty"
+          },
+          {
+            "key": "Sec-Fetch-Mode",
+            "value": "cors"
+          },
+          {
+            "key": "Sec-Fetch-Site",
+            "value": "same-origin"
+          },
+          {
+            "key": "User-Agent",
+            "value": "Mozilla/5.0 (Macintosh; Intel Mac OS X 10_15_7) AppleWebKit/537.36 (KHTML, like Gecko) Chrome/145.0.0.0 Safari/537.36"
+          },
+          {
+            "key": "sec-ch-ua",
+            "value": "\"Not:A-Brand\";v=\"99\", \"Google Chrome\";v=\"145\", \"Chromium\";v=\"145\""
+          },
+          {
+            "key": "sec-ch-ua-mobile",
+            "value": "?0"
+          },
+          {
+            "key": "sec-ch-ua-platform",
+            "value": "\"macOS\""
+          },
+          {
+            "key": "Cookie",
+            "value": "sb-rsndmrfiszhwnnmghdue-auth-token=base64-eyJhY2Nlc3NfdG9rZW4iOiJleUpoYkdjaU9pSkZVekkxTmlJc0ltdHBaQ0k2SW1GaVpEWmlOVEJqTFRGaVpUUXRORFpsWVMxaU9Ea3pMVEF6WW1NeVlUZGpPRFprTkNJc0luUjVjQ0k2SWtwWFZDSjkuZXlKcGMzTWlPaUpvZEhSd2N6b3ZMM0p6Ym1SdGNtWnBjM3BvZDI1dWJXZG9aSFZsTG5OMWNHRmlZWE5sTG1OdkwyRjFkR2d2ZGpFaUxDSnpkV0lpT2lKaU5tVXdZbUZqWkMwM1l6RmxMVFJqWm1ZdFlUYzRaaTAxTTJNMk1HSm1PRFF4TWpZaUxDSmhkV1FpT2lKaGRYUm9aVzUwYVdOaGRHVmtJaXdpWlhod0lqb3hOemN3TkRJNE5EUTVMQ0pwWVhRaU9qRTNOekEwTWpRNE5Ea3NJbVZ0WVdsc0lqb2lZV1J0YVc1QVlYSnJkWE51WlhoMWN5NWpiMjBpTENKd2FHOXVaU0k2SWlJc0ltRndjRjl0WlhSaFpHRjBZU0k2ZXlKd2NtOTJhV1JsY2lJNkltVnRZV2xzSWl3aWNISnZkbWxrWlhKeklqcGJJbVZ0WVdsc0lsMTlMQ0oxYzJWeVgyMWxkR0ZrWVhSaElqcDdJbVZ0WVdsc1gzWmxjbWxtYVdWa0lqcDBjblZsZlN3aWNtOXNaU0k2SW1GMWRHaGxiblJwWTJGMFpXUWlMQ0poWVd3aU9pSmhZV3d4SWl3aVlXMXlJanBiZXlKdFpYUm9iMlFpT2lKd1lYTnpkMjl5WkNJc0luUnBiV1Z6ZEdGdGNDSTZNVGMzTURNeU5qZzRPSDFkTENKelpYTnphVzl1WDJsa0lqb2lZbU5pTmpBeU1Ea3RNV1EzWkMwME4yRmhMVGxtTWprdFpEVXdaRFV4Tm1SbU1ETmhJaXdpYVhOZllXNXZibmx0YjNWeklqcG1ZV3h6WlgwLmRtWVRiR2dpR2pFRVJINEk4WDhXRmhRV2FwcWhhWXBqbXhhZHEtYm15cl83ZFBPODNQT1JiNGd3Q1FmVlQ1djBjYWdqaUVzMWdHYnUxak9FNmJXaGR3IiwidG9rZW5fdHlwZSI6ImJlYXJlciIsImV4cGlyZXNfaW4iOjM2MDAsImV4cGlyZXNfYXQiOjE3NzA0Mjg0NDksInJlZnJlc2hfdG9rZW4iOiJmbWhvbzRybmJ0Z2IiLCJ1c2VyIjp7ImlkIjoiYjZlMGJhY2QtN2MxZS00Y2ZmLWE3OGYtNTNjNjBiZjg0MTI2IiwiYXVkIjoiYXV0aGVudGljYXRlZCIsInJvbGUiOiJhdXRoZW50aWNhdGVkIiwiZW1haWwiOiJhZG1pbkBhcmt1c25leHVzLmNvbSIsImVtYWlsX2NvbmZpcm1lZF9hdCI6IjIwMjYtMDEtMjRUMDI6MjM6MjIuMTQ4Nzc0WiIsInBob25lIjoiIiwiY29uZmlybWVkX2F0IjoiMjAyNi0wMS0yNFQwMjoyMzoyMi4xNDg3NzRaIiwibGFzdF9zaWduX2luX2F0IjoiMjAyNi0wMi0wNVQyMToyODowOC43MzAzMDJaIiwiYXBwX21ldGFkYXRhIjp7InByb3ZpZGVyIjoiZW1haWwiLCJwcm92aWRlcnMiOlsiZW1haWwiXX0sInVzZXJfbWV0YWRhdGEiOnsiZW1haWxfdmVyaWZpZWQiOnRydWV9LCJpZGVudGl0aWVzIjpbeyJpZGVudGl0eV9pZCI6ImU5NTc3NTQ4LTRjOTItNDE3NC1hNjExLWI5MzEzZThkMGIwOSIsImlkIjoiYjZlMGJhY2QtN2MxZS00Y2ZmLWE3OGYtNTNjNjBiZjg0MTI2IiwidXNlcl9pZCI6ImI2ZTBiYWNkLTdjMWUtNGNmZi1hNzhmLTUzYzYwYmY4NDEyNiIsImlkZW50aXR5X2RhdGEiOnsiZW1haWwiOiJhZG1pbkBhcmt1c25leHVzLmNvbSIsImVtYWlsX3ZlcmlmaWVkIjpmYWxzZSwicGhvbmVfdmVyaWZpZWQiOmZhbHNlLCJzdWIiOiJiNmUwYmFjZC03YzFlLTRjZmYtYTc4Zi01M2M2MGJmODQxMjYifSwicHJvdmlkZXIiOiJlbWFpbCIsImxhc3Rfc2lnbl9pbl9hdCI6IjIwMjYtMDEtMjRUMDI6MjM6MjIuMTQ0NTZaIiwiY3JlYXRlZF9hdCI6IjIwMjYtMDEtMjRUMDI6MjM6MjIuMTQ0NjJaIiwidXBkYXRlZF9hdCI6IjIwMjYtMDEtMjRUMDI6MjM6MjIuMTQ0NjJaIiwiZW1haWwiOiJhZG1pbkBhcmt1c25leHVzLmNvbSJ9XSwiY3JlYXRlZF9hdCI6IjIwMjYtMDEtMjRUMDI6MjM6MjIuMTMxODU2WiIsInVwZGF0ZWRfYXQiOiIyMDI2LTAyLTA3VDAwOjQwOjQ5LjkyMzA1M1oiLCJpc19hbm9ueW1vdXMiOmZhbHNlfX0"
+          }
+        ],
+        "body": {
+          "mode": "raw",
+          "raw": "{\n    \"firstName\":\"User\",\n    \"lastName\":\"test\",\n    \"email\":\"user4@test.com\",\n    \"nationality\":\"Mexicana\",\n    \"phone\":\"6461234567\",\n    \"password\":\"test\"\n}",
+          "options": {
+            "raw": {
+              "language": "json"
+            }
+          }
+        },
+        "url": {
+          "raw": "{{url}}/api/register",
+          "host": [
+            "{{url}}"
+          ],
+          "path": [
+            "api",
+            "register"
+          ]
+        },
+        "description": "Generated from cURL: curl 'http://localhost:3000/api/register' \\\n  -H 'Accept: */*' \\\n  -H 'Accept-Language: en-US,en;q=0.9' \\\n  -H 'Connection: keep-alive' \\\n  -H 'Content-Type: application/json' \\\n  -b 'sb-rsndmrfiszhwnnmghdue-auth-token=base64-eyJhY2Nlc3NfdG9rZW4iOiJleUpoYkdjaU9pSkZVekkxTmlJc0ltdHBaQ0k2SW1GaVpEWmlOVEJqTFRGaVpUUXRORFpsWVMxaU9Ea3pMVEF6WW1NeVlUZGpPRFprTkNJc0luUjVjQ0k2SWtwWFZDSjkuZXlKcGMzTWlPaUpvZEhSd2N6b3ZMM0p6Ym1SdGNtWnBjM3BvZDI1dWJXZG9aSFZsTG5OMWNHRmlZWE5sTG1OdkwyRjFkR2d2ZGpFaUxDSnpkV0lpT2lKaU5tVXdZbUZqWkMwM1l6RmxMVFJqWm1ZdFlUYzRaaTAxTTJNMk1HSm1PRFF4TWpZaUxDSmhkV1FpT2lKaGRYUm9aVzUwYVdOaGRHVmtJaXdpWlhod0lqb3hOemN3TkRJNE5EUTVMQ0pwWVhRaU9qRTNOekEwTWpRNE5Ea3NJbVZ0WVdsc0lqb2lZV1J0YVc1QVlYSnJkWE51WlhoMWN5NWpiMjBpTENKd2FHOXVaU0k2SWlJc0ltRndjRjl0WlhSaFpHRjBZU0k2ZXlKd2NtOTJhV1JsY2lJNkltVnRZV2xzSWl3aWNISnZkbWxrWlhKeklqcGJJbVZ0WVdsc0lsMTlMQ0oxYzJWeVgyMWxkR0ZrWVhSaElqcDdJbVZ0WVdsc1gzWmxjbWxtYVdWa0lqcDBjblZsZlN3aWNtOXNaU0k2SW1GMWRHaGxiblJwWTJGMFpXUWlMQ0poWVd3aU9pSmhZV3d4SWl3aVlXMXlJanBiZXlKdFpYUm9iMlFpT2lKd1lYTnpkMjl5WkNJc0luUnBiV1Z6ZEdGdGNDSTZNVGMzTURNeU5qZzRPSDFkTENKelpYTnphVzl1WDJsa0lqb2lZbU5pTmpBeU1Ea3RNV1EzWkMwME4yRmhMVGxtTWprdFpEVXdaRFV4Tm1SbU1ETmhJaXdpYVhOZllXNXZibmx0YjNWeklqcG1ZV3h6WlgwLmRtWVRiR2dpR2pFRVJINEk4WDhXRmhRV2FwcWhhWXBqbXhhZHEtYm15cl83ZFBPODNQT1JiNGd3Q1FmVlQ1djBjYWdqaUVzMWdHYnUxak9FNmJXaGR3IiwidG9rZW5fdHlwZSI6ImJlYXJlciIsImV4cGlyZXNfaW4iOjM2MDAsImV4cGlyZXNfYXQiOjE3NzA0Mjg0NDksInJlZnJlc2hfdG9rZW4iOiJmbWhvbzRybmJ0Z2IiLCJ1c2VyIjp7ImlkIjoiYjZlMGJhY2QtN2MxZS00Y2ZmLWE3OGYtNTNjNjBiZjg0MTI2IiwiYXVkIjoiYXV0aGVudGljYXRlZCIsInJvbGUiOiJhdXRoZW50aWNhdGVkIiwiZW1haWwiOiJhZG1pbkBhcmt1c25leHVzLmNvbSIsImVtYWlsX2NvbmZpcm1lZF9hdCI6IjIwMjYtMDEtMjRUMDI6MjM6MjIuMTQ4Nzc0WiIsInBob25lIjoiIiwiY29uZmlybWVkX2F0IjoiMjAyNi0wMS0yNFQwMjoyMzoyMi4xNDg3NzRaIiwibGFzdF9zaWduX2luX2F0IjoiMjAyNi0wMi0wNVQyMToyODowOC43MzAzMDJaIiwiYXBwX21ldGFkYXRhIjp7InByb3ZpZGVyIjoiZW1haWwiLCJwcm92aWRlcnMiOlsiZW1haWwiXX0sInVzZXJfbWV0YWRhdGEiOnsiZW1haWxfdmVyaWZpZWQiOnRydWV9LCJpZGVudGl0aWVzIjpbeyJpZGVudGl0eV9pZCI6ImU5NTc3NTQ4LTRjOTItNDE3NC1hNjExLWI5MzEzZThkMGIwOSIsImlkIjoiYjZlMGJhY2QtN2MxZS00Y2ZmLWE3OGYtNTNjNjBiZjg0MTI2IiwidXNlcl9pZCI6ImI2ZTBiYWNkLTdjMWUtNGNmZi1hNzhmLTUzYzYwYmY4NDEyNiIsImlkZW50aXR5X2RhdGEiOnsiZW1haWwiOiJhZG1pbkBhcmt1c25leHVzLmNvbSIsImVtYWlsX3ZlcmlmaWVkIjpmYWxzZSwicGhvbmVfdmVyaWZpZWQiOmZhbHNlLCJzdWIiOiJiNmUwYmFjZC03YzFlLTRjZmYtYTc4Zi01M2M2MGJmODQxMjYifSwicHJvdmlkZXIiOiJlbWFpbCIsImxhc3Rfc2lnbl9pbl9hdCI6IjIwMjYtMDEtMjRUMDI6MjM6MjIuMTQ0NTZaIiwiY3JlYXRlZF9hdCI6IjIwMjYtMDEtMjRUMDI6MjM6MjIuMTQ0NjJaIiwidXBkYXRlZF9hdCI6IjIwMjYtMDEtMjRUMDI6MjM6MjIuMTQ0NjJaIiwiZW1haWwiOiJhZG1pbkBhcmt1c25leHVzLmNvbSJ9XSwiY3JlYXRlZF9hdCI6IjIwMjYtMDEtMjRUMDI6MjM6MjIuMTMxODU2WiIsInVwZGF0ZWRfYXQiOiIyMDI2LTAyLTA3VDAwOjQwOjQ5LjkyMzA1M1oiLCJpc19hbm9ueW1vdXMiOmZhbHNlfX0' \\\n  -H 'Origin: http://localhost:3000' \\\n  -H 'Referer: http://localhost:3000/register' \\\n  -H 'Sec-Fetch-Dest: empty' \\\n  -H 'Sec-Fetch-Mode: cors' \\\n  -H 'Sec-Fetch-Site: same-origin' \\\n  -H 'User-Agent: Mozilla/5.0 (Macintosh; Intel Mac OS X 10_15_7) AppleWebKit/537.36 (KHTML, like Gecko) Chrome/145.0.0.0 Safari/537.36' \\\n  -H 'sec-ch-ua: \"Not:A-Brand\";v=\"99\", \"Google Chrome\";v=\"145\", \"Chromium\";v=\"145\"' \\\n  -H 'sec-ch-ua-mobile: ?0' \\\n  -H 'sec-ch-ua-platform: \"macOS\"' \\\n  --data-raw '{\"firstName\":\"User\",\"lastName\":\"test\",\"email\":\"user@test.com\",\"nationality\":\"Mexicana\",\"phone\":\"6461234567\",\"password\":\"test\"}'"
+      },
+      "response": []
+    },
+    {
+      "name": "register sad path duplicate register",
+      "event": [
+        {
+          "listen": "test",
+          "script": {
+            "exec": [
+              "pm.test(\"email is already registered\", function () {",
+              "    pm.response.to.have.status(409);",
+              "});",
+              "",
+              "pm.test(\"Response contains error\", function () {",
+              "    const jsonData = pm.response.json();",
+              "    pm.expect(jsonData).to.have.property(\"error\");",
+              "});"
+            ],
+            "type": "text/javascript",
+            "packages": {},
+            "requests": {}
+          }
+        }
+      ],
+      "request": {
+        "method": "POST",
+        "header": [
+          {
+            "key": "Accept",
+            "value": "*/*"
+          },
+          {
+            "key": "Accept-Language",
+            "value": "en-US,en;q=0.9"
+          },
+          {
+            "key": "Connection",
+            "value": "keep-alive"
+          },
+          {
+            "key": "Content-Type",
+            "value": "application/json"
+          },
+          {
+            "key": "Origin",
+            "value": "http://localhost:3000"
+          },
+          {
+            "key": "Referer",
+            "value": "http://localhost:3000/register"
+          },
+          {
+            "key": "Sec-Fetch-Dest",
+            "value": "empty"
+          },
+          {
+            "key": "Sec-Fetch-Mode",
+            "value": "cors"
+          },
+          {
+            "key": "Sec-Fetch-Site",
+            "value": "same-origin"
+          },
+          {
+            "key": "User-Agent",
+            "value": "Mozilla/5.0 (Macintosh; Intel Mac OS X 10_15_7) AppleWebKit/537.36 (KHTML, like Gecko) Chrome/145.0.0.0 Safari/537.36"
+          },
+          {
+            "key": "sec-ch-ua",
+            "value": "\"Not:A-Brand\";v=\"99\", \"Google Chrome\";v=\"145\", \"Chromium\";v=\"145\""
+          },
+          {
+            "key": "sec-ch-ua-mobile",
+            "value": "?0"
+          },
+          {
+            "key": "sec-ch-ua-platform",
+            "value": "\"macOS\""
+          },
+          {
+            "key": "Cookie",
+            "value": "sb-rsndmrfiszhwnnmghdue-auth-token=base64-eyJhY2Nlc3NfdG9rZW4iOiJleUpoYkdjaU9pSkZVekkxTmlJc0ltdHBaQ0k2SW1GaVpEWmlOVEJqTFRGaVpUUXRORFpsWVMxaU9Ea3pMVEF6WW1NeVlUZGpPRFprTkNJc0luUjVjQ0k2SWtwWFZDSjkuZXlKcGMzTWlPaUpvZEhSd2N6b3ZMM0p6Ym1SdGNtWnBjM3BvZDI1dWJXZG9aSFZsTG5OMWNHRmlZWE5sTG1OdkwyRjFkR2d2ZGpFaUxDSnpkV0lpT2lKaU5tVXdZbUZqWkMwM1l6RmxMVFJqWm1ZdFlUYzRaaTAxTTJNMk1HSm1PRFF4TWpZaUxDSmhkV1FpT2lKaGRYUm9aVzUwYVdOaGRHVmtJaXdpWlhod0lqb3hOemN3TkRJNE5EUTVMQ0pwWVhRaU9qRTNOekEwTWpRNE5Ea3NJbVZ0WVdsc0lqb2lZV1J0YVc1QVlYSnJkWE51WlhoMWN5NWpiMjBpTENKd2FHOXVaU0k2SWlJc0ltRndjRjl0WlhSaFpHRjBZU0k2ZXlKd2NtOTJhV1JsY2lJNkltVnRZV2xzSWl3aWNISnZkbWxrWlhKeklqcGJJbVZ0WVdsc0lsMTlMQ0oxYzJWeVgyMWxkR0ZrWVhSaElqcDdJbVZ0WVdsc1gzWmxjbWxtYVdWa0lqcDBjblZsZlN3aWNtOXNaU0k2SW1GMWRHaGxiblJwWTJGMFpXUWlMQ0poWVd3aU9pSmhZV3d4SWl3aVlXMXlJanBiZXlKdFpYUm9iMlFpT2lKd1lYTnpkMjl5WkNJc0luUnBiV1Z6ZEdGdGNDSTZNVGMzTURNeU5qZzRPSDFkTENKelpYTnphVzl1WDJsa0lqb2lZbU5pTmpBeU1Ea3RNV1EzWkMwME4yRmhMVGxtTWprdFpEVXdaRFV4Tm1SbU1ETmhJaXdpYVhOZllXNXZibmx0YjNWeklqcG1ZV3h6WlgwLmRtWVRiR2dpR2pFRVJINEk4WDhXRmhRV2FwcWhhWXBqbXhhZHEtYm15cl83ZFBPODNQT1JiNGd3Q1FmVlQ1djBjYWdqaUVzMWdHYnUxak9FNmJXaGR3IiwidG9rZW5fdHlwZSI6ImJlYXJlciIsImV4cGlyZXNfaW4iOjM2MDAsImV4cGlyZXNfYXQiOjE3NzA0Mjg0NDksInJlZnJlc2hfdG9rZW4iOiJmbWhvbzRybmJ0Z2IiLCJ1c2VyIjp7ImlkIjoiYjZlMGJhY2QtN2MxZS00Y2ZmLWE3OGYtNTNjNjBiZjg0MTI2IiwiYXVkIjoiYXV0aGVudGljYXRlZCIsInJvbGUiOiJhdXRoZW50aWNhdGVkIiwiZW1haWwiOiJhZG1pbkBhcmt1c25leHVzLmNvbSIsImVtYWlsX2NvbmZpcm1lZF9hdCI6IjIwMjYtMDEtMjRUMDI6MjM6MjIuMTQ4Nzc0WiIsInBob25lIjoiIiwiY29uZmlybWVkX2F0IjoiMjAyNi0wMS0yNFQwMjoyMzoyMi4xNDg3NzRaIiwibGFzdF9zaWduX2luX2F0IjoiMjAyNi0wMi0wNVQyMToyODowOC43MzAzMDJaIiwiYXBwX21ldGFkYXRhIjp7InByb3ZpZGVyIjoiZW1haWwiLCJwcm92aWRlcnMiOlsiZW1haWwiXX0sInVzZXJfbWV0YWRhdGEiOnsiZW1haWxfdmVyaWZpZWQiOnRydWV9LCJpZGVudGl0aWVzIjpbeyJpZGVudGl0eV9pZCI6ImU5NTc3NTQ4LTRjOTItNDE3NC1hNjExLWI5MzEzZThkMGIwOSIsImlkIjoiYjZlMGJhY2QtN2MxZS00Y2ZmLWE3OGYtNTNjNjBiZjg0MTI2IiwidXNlcl9pZCI6ImI2ZTBiYWNkLTdjMWUtNGNmZi1hNzhmLTUzYzYwYmY4NDEyNiIsImlkZW50aXR5X2RhdGEiOnsiZW1haWwiOiJhZG1pbkBhcmt1c25leHVzLmNvbSIsImVtYWlsX3ZlcmlmaWVkIjpmYWxzZSwicGhvbmVfdmVyaWZpZWQiOmZhbHNlLCJzdWIiOiJiNmUwYmFjZC03YzFlLTRjZmYtYTc4Zi01M2M2MGJmODQxMjYifSwicHJvdmlkZXIiOiJlbWFpbCIsImxhc3Rfc2lnbl9pbl9hdCI6IjIwMjYtMDEtMjRUMDI6MjM6MjIuMTQ0NTZaIiwiY3JlYXRlZF9hdCI6IjIwMjYtMDEtMjRUMDI6MjM6MjIuMTQ0NjJaIiwidXBkYXRlZF9hdCI6IjIwMjYtMDEtMjRUMDI6MjM6MjIuMTQ0NjJaIiwiZW1haWwiOiJhZG1pbkBhcmt1c25leHVzLmNvbSJ9XSwiY3JlYXRlZF9hdCI6IjIwMjYtMDEtMjRUMDI6MjM6MjIuMTMxODU2WiIsInVwZGF0ZWRfYXQiOiIyMDI2LTAyLTA3VDAwOjQwOjQ5LjkyMzA1M1oiLCJpc19hbm9ueW1vdXMiOmZhbHNlfX0"
+          }
+        ],
+        "body": {
+          "mode": "raw",
+          "raw": "{\n    \"firstName\":\"User\",\n    \"lastName\":\"test\",\n    \"email\":\"user@test.com\",\n    \"nationality\":\"Mexicana\",\n    \"phone\":\"6461234567\",\n    \"password\":\"test\"\n}",
+          "options": {
+            "raw": {
+              "language": "json"
+            }
+          }
+        },
+        "url": {
+          "raw": "{{url}}/api/register",
+          "host": [
+            "{{url}}"
+          ],
+          "path": [
+            "api",
+            "register"
+          ]
+        },
+        "description": "Generated from cURL: curl 'http://localhost:3000/api/register' \\\n  -H 'Accept: */*' \\\n  -H 'Accept-Language: en-US,en;q=0.9' \\\n  -H 'Connection: keep-alive' \\\n  -H 'Content-Type: application/json' \\\n  -b 'sb-rsndmrfiszhwnnmghdue-auth-token=base64-eyJhY2Nlc3NfdG9rZW4iOiJleUpoYkdjaU9pSkZVekkxTmlJc0ltdHBaQ0k2SW1GaVpEWmlOVEJqTFRGaVpUUXRORFpsWVMxaU9Ea3pMVEF6WW1NeVlUZGpPRFprTkNJc0luUjVjQ0k2SWtwWFZDSjkuZXlKcGMzTWlPaUpvZEhSd2N6b3ZMM0p6Ym1SdGNtWnBjM3BvZDI1dWJXZG9aSFZsTG5OMWNHRmlZWE5sTG1OdkwyRjFkR2d2ZGpFaUxDSnpkV0lpT2lKaU5tVXdZbUZqWkMwM1l6RmxMVFJqWm1ZdFlUYzRaaTAxTTJNMk1HSm1PRFF4TWpZaUxDSmhkV1FpT2lKaGRYUm9aVzUwYVdOaGRHVmtJaXdpWlhod0lqb3hOemN3TkRJNE5EUTVMQ0pwWVhRaU9qRTNOekEwTWpRNE5Ea3NJbVZ0WVdsc0lqb2lZV1J0YVc1QVlYSnJkWE51WlhoMWN5NWpiMjBpTENKd2FHOXVaU0k2SWlJc0ltRndjRjl0WlhSaFpHRjBZU0k2ZXlKd2NtOTJhV1JsY2lJNkltVnRZV2xzSWl3aWNISnZkbWxrWlhKeklqcGJJbVZ0WVdsc0lsMTlMQ0oxYzJWeVgyMWxkR0ZrWVhSaElqcDdJbVZ0WVdsc1gzWmxjbWxtYVdWa0lqcDBjblZsZlN3aWNtOXNaU0k2SW1GMWRHaGxiblJwWTJGMFpXUWlMQ0poWVd3aU9pSmhZV3d4SWl3aVlXMXlJanBiZXlKdFpYUm9iMlFpT2lKd1lYTnpkMjl5WkNJc0luUnBiV1Z6ZEdGdGNDSTZNVGMzTURNeU5qZzRPSDFkTENKelpYTnphVzl1WDJsa0lqb2lZbU5pTmpBeU1Ea3RNV1EzWkMwME4yRmhMVGxtTWprdFpEVXdaRFV4Tm1SbU1ETmhJaXdpYVhOZllXNXZibmx0YjNWeklqcG1ZV3h6WlgwLmRtWVRiR2dpR2pFRVJINEk4WDhXRmhRV2FwcWhhWXBqbXhhZHEtYm15cl83ZFBPODNQT1JiNGd3Q1FmVlQ1djBjYWdqaUVzMWdHYnUxak9FNmJXaGR3IiwidG9rZW5fdHlwZSI6ImJlYXJlciIsImV4cGlyZXNfaW4iOjM2MDAsImV4cGlyZXNfYXQiOjE3NzA0Mjg0NDksInJlZnJlc2hfdG9rZW4iOiJmbWhvbzRybmJ0Z2IiLCJ1c2VyIjp7ImlkIjoiYjZlMGJhY2QtN2MxZS00Y2ZmLWE3OGYtNTNjNjBiZjg0MTI2IiwiYXVkIjoiYXV0aGVudGljYXRlZCIsInJvbGUiOiJhdXRoZW50aWNhdGVkIiwiZW1haWwiOiJhZG1pbkBhcmt1c25leHVzLmNvbSIsImVtYWlsX2NvbmZpcm1lZF9hdCI6IjIwMjYtMDEtMjRUMDI6MjM6MjIuMTQ4Nzc0WiIsInBob25lIjoiIiwiY29uZmlybWVkX2F0IjoiMjAyNi0wMS0yNFQwMjoyMzoyMi4xNDg3NzRaIiwibGFzdF9zaWduX2luX2F0IjoiMjAyNi0wMi0wNVQyMToyODowOC43MzAzMDJaIiwiYXBwX21ldGFkYXRhIjp7InByb3ZpZGVyIjoiZW1haWwiLCJwcm92aWRlcnMiOlsiZW1haWwiXX0sInVzZXJfbWV0YWRhdGEiOnsiZW1haWxfdmVyaWZpZWQiOnRydWV9LCJpZGVudGl0aWVzIjpbeyJpZGVudGl0eV9pZCI6ImU5NTc3NTQ4LTRjOTItNDE3NC1hNjExLWI5MzEzZThkMGIwOSIsImlkIjoiYjZlMGJhY2QtN2MxZS00Y2ZmLWE3OGYtNTNjNjBiZjg0MTI2IiwidXNlcl9pZCI6ImI2ZTBiYWNkLTdjMWUtNGNmZi1hNzhmLTUzYzYwYmY4NDEyNiIsImlkZW50aXR5X2RhdGEiOnsiZW1haWwiOiJhZG1pbkBhcmt1c25leHVzLmNvbSIsImVtYWlsX3ZlcmlmaWVkIjpmYWxzZSwicGhvbmVfdmVyaWZpZWQiOmZhbHNlLCJzdWIiOiJiNmUwYmFjZC03YzFlLTRjZmYtYTc4Zi01M2M2MGJmODQxMjYifSwicHJvdmlkZXIiOiJlbWFpbCIsImxhc3Rfc2lnbl9pbl9hdCI6IjIwMjYtMDEtMjRUMDI6MjM6MjIuMTQ0NTZaIiwiY3JlYXRlZF9hdCI6IjIwMjYtMDEtMjRUMDI6MjM6MjIuMTQ0NjJaIiwidXBkYXRlZF9hdCI6IjIwMjYtMDEtMjRUMDI6MjM6MjIuMTQ0NjJaIiwiZW1haWwiOiJhZG1pbkBhcmt1c25leHVzLmNvbSJ9XSwiY3JlYXRlZF9hdCI6IjIwMjYtMDEtMjRUMDI6MjM6MjIuMTMxODU2WiIsInVwZGF0ZWRfYXQiOiIyMDI2LTAyLTA3VDAwOjQwOjQ5LjkyMzA1M1oiLCJpc19hbm9ueW1vdXMiOmZhbHNlfX0' \\\n  -H 'Origin: http://localhost:3000' \\\n  -H 'Referer: http://localhost:3000/register' \\\n  -H 'Sec-Fetch-Dest: empty' \\\n  -H 'Sec-Fetch-Mode: cors' \\\n  -H 'Sec-Fetch-Site: same-origin' \\\n  -H 'User-Agent: Mozilla/5.0 (Macintosh; Intel Mac OS X 10_15_7) AppleWebKit/537.36 (KHTML, like Gecko) Chrome/145.0.0.0 Safari/537.36' \\\n  -H 'sec-ch-ua: \"Not:A-Brand\";v=\"99\", \"Google Chrome\";v=\"145\", \"Chromium\";v=\"145\"' \\\n  -H 'sec-ch-ua-mobile: ?0' \\\n  -H 'sec-ch-ua-platform: \"macOS\"' \\\n  --data-raw '{\"firstName\":\"User\",\"lastName\":\"test\",\"email\":\"user@test.com\",\"nationality\":\"Mexicana\",\"phone\":\"6461234567\",\"password\":\"test\"}'"
+      },
+      "response": []
+    },
+    {
+      "name": "register sad path invalid email",
+      "event": [
+        {
+          "listen": "test",
+          "script": {
+            "exec": [
+              "pm.test(\"invalid email format\", function () {",
+              "    pm.response.to.have.status(400);",
+              "});",
+              ""
+            ],
+            "type": "text/javascript",
+            "packages": {},
+            "requests": {}
+          }
+        }
+      ],
+      "request": {
+        "method": "POST",
+        "header": [
+          {
+            "key": "Accept",
+            "value": "*/*"
+          },
+          {
+            "key": "Accept-Language",
+            "value": "en-US,en;q=0.9"
+          },
+          {
+            "key": "Connection",
+            "value": "keep-alive"
+          },
+          {
+            "key": "Content-Type",
+            "value": "application/json"
+          },
+          {
+            "key": "Origin",
+            "value": "http://localhost:3000"
+          },
+          {
+            "key": "Referer",
+            "value": "http://localhost:3000/register"
+          },
+          {
+            "key": "Sec-Fetch-Dest",
+            "value": "empty"
+          },
+          {
+            "key": "Sec-Fetch-Mode",
+            "value": "cors"
+          },
+          {
+            "key": "Sec-Fetch-Site",
+            "value": "same-origin"
+          },
+          {
+            "key": "User-Agent",
+            "value": "Mozilla/5.0 (Macintosh; Intel Mac OS X 10_15_7) AppleWebKit/537.36 (KHTML, like Gecko) Chrome/145.0.0.0 Safari/537.36"
+          },
+          {
+            "key": "sec-ch-ua",
+            "value": "\"Not:A-Brand\";v=\"99\", \"Google Chrome\";v=\"145\", \"Chromium\";v=\"145\""
+          },
+          {
+            "key": "sec-ch-ua-mobile",
+            "value": "?0"
+          },
+          {
+            "key": "sec-ch-ua-platform",
+            "value": "\"macOS\""
+          },
+          {
+            "key": "Cookie",
+            "value": "sb-rsndmrfiszhwnnmghdue-auth-token=base64-eyJhY2Nlc3NfdG9rZW4iOiJleUpoYkdjaU9pSkZVekkxTmlJc0ltdHBaQ0k2SW1GaVpEWmlOVEJqTFRGaVpUUXRORFpsWVMxaU9Ea3pMVEF6WW1NeVlUZGpPRFprTkNJc0luUjVjQ0k2SWtwWFZDSjkuZXlKcGMzTWlPaUpvZEhSd2N6b3ZMM0p6Ym1SdGNtWnBjM3BvZDI1dWJXZG9aSFZsTG5OMWNHRmlZWE5sTG1OdkwyRjFkR2d2ZGpFaUxDSnpkV0lpT2lKaU5tVXdZbUZqWkMwM1l6RmxMVFJqWm1ZdFlUYzRaaTAxTTJNMk1HSm1PRFF4TWpZaUxDSmhkV1FpT2lKaGRYUm9aVzUwYVdOaGRHVmtJaXdpWlhod0lqb3hOemN3TkRJNE5EUTVMQ0pwWVhRaU9qRTNOekEwTWpRNE5Ea3NJbVZ0WVdsc0lqb2lZV1J0YVc1QVlYSnJkWE51WlhoMWN5NWpiMjBpTENKd2FHOXVaU0k2SWlJc0ltRndjRjl0WlhSaFpHRjBZU0k2ZXlKd2NtOTJhV1JsY2lJNkltVnRZV2xzSWl3aWNISnZkbWxrWlhKeklqcGJJbVZ0WVdsc0lsMTlMQ0oxYzJWeVgyMWxkR0ZrWVhSaElqcDdJbVZ0WVdsc1gzWmxjbWxtYVdWa0lqcDBjblZsZlN3aWNtOXNaU0k2SW1GMWRHaGxiblJwWTJGMFpXUWlMQ0poWVd3aU9pSmhZV3d4SWl3aVlXMXlJanBiZXlKdFpYUm9iMlFpT2lKd1lYTnpkMjl5WkNJc0luUnBiV1Z6ZEdGdGNDSTZNVGMzTURNeU5qZzRPSDFkTENKelpYTnphVzl1WDJsa0lqb2lZbU5pTmpBeU1Ea3RNV1EzWkMwME4yRmhMVGxtTWprdFpEVXdaRFV4Tm1SbU1ETmhJaXdpYVhOZllXNXZibmx0YjNWeklqcG1ZV3h6WlgwLmRtWVRiR2dpR2pFRVJINEk4WDhXRmhRV2FwcWhhWXBqbXhhZHEtYm15cl83ZFBPODNQT1JiNGd3Q1FmVlQ1djBjYWdqaUVzMWdHYnUxak9FNmJXaGR3IiwidG9rZW5fdHlwZSI6ImJlYXJlciIsImV4cGlyZXNfaW4iOjM2MDAsImV4cGlyZXNfYXQiOjE3NzA0Mjg0NDksInJlZnJlc2hfdG9rZW4iOiJmbWhvbzRybmJ0Z2IiLCJ1c2VyIjp7ImlkIjoiYjZlMGJhY2QtN2MxZS00Y2ZmLWE3OGYtNTNjNjBiZjg0MTI2IiwiYXVkIjoiYXV0aGVudGljYXRlZCIsInJvbGUiOiJhdXRoZW50aWNhdGVkIiwiZW1haWwiOiJhZG1pbkBhcmt1c25leHVzLmNvbSIsImVtYWlsX2NvbmZpcm1lZF9hdCI6IjIwMjYtMDEtMjRUMDI6MjM6MjIuMTQ4Nzc0WiIsInBob25lIjoiIiwiY29uZmlybWVkX2F0IjoiMjAyNi0wMS0yNFQwMjoyMzoyMi4xNDg3NzRaIiwibGFzdF9zaWduX2luX2F0IjoiMjAyNi0wMi0wNVQyMToyODowOC43MzAzMDJaIiwiYXBwX21ldGFkYXRhIjp7InByb3ZpZGVyIjoiZW1haWwiLCJwcm92aWRlcnMiOlsiZW1haWwiXX0sInVzZXJfbWV0YWRhdGEiOnsiZW1haWxfdmVyaWZpZWQiOnRydWV9LCJpZGVudGl0aWVzIjpbeyJpZGVudGl0eV9pZCI6ImU5NTc3NTQ4LTRjOTItNDE3NC1hNjExLWI5MzEzZThkMGIwOSIsImlkIjoiYjZlMGJhY2QtN2MxZS00Y2ZmLWE3OGYtNTNjNjBiZjg0MTI2IiwidXNlcl9pZCI6ImI2ZTBiYWNkLTdjMWUtNGNmZi1hNzhmLTUzYzYwYmY4NDEyNiIsImlkZW50aXR5X2RhdGEiOnsiZW1haWwiOiJhZG1pbkBhcmt1c25leHVzLmNvbSIsImVtYWlsX3ZlcmlmaWVkIjpmYWxzZSwicGhvbmVfdmVyaWZpZWQiOmZhbHNlLCJzdWIiOiJiNmUwYmFjZC03YzFlLTRjZmYtYTc4Zi01M2M2MGJmODQxMjYifSwicHJvdmlkZXIiOiJlbWFpbCIsImxhc3Rfc2lnbl9pbl9hdCI6IjIwMjYtMDEtMjRUMDI6MjM6MjIuMTQ0NTZaIiwiY3JlYXRlZF9hdCI6IjIwMjYtMDEtMjRUMDI6MjM6MjIuMTQ0NjJaIiwidXBkYXRlZF9hdCI6IjIwMjYtMDEtMjRUMDI6MjM6MjIuMTQ0NjJaIiwiZW1haWwiOiJhZG1pbkBhcmt1c25leHVzLmNvbSJ9XSwiY3JlYXRlZF9hdCI6IjIwMjYtMDEtMjRUMDI6MjM6MjIuMTMxODU2WiIsInVwZGF0ZWRfYXQiOiIyMDI2LTAyLTA3VDAwOjQwOjQ5LjkyMzA1M1oiLCJpc19hbm9ueW1vdXMiOmZhbHNlfX0"
+          }
+        ],
+        "body": {
+          "mode": "raw",
+          "raw": "{\n    \"firstName\":123,\n    \"lastName\":\"test\",\n    \"email\":123,\n    \"nationality\":\"Mexicana\",\n    \"phone\":\"6461234567\",\n    \"password\":\"test\"\n}",
+          "options": {
+            "raw": {
+              "language": "json"
+            }
+          }
+        },
+        "url": {
+          "raw": "{{url}}/api/register",
+          "host": [
+            "{{url}}"
+          ],
+          "path": [
+            "api",
+            "register"
+          ]
+        },
+        "description": "Generated from cURL: curl 'http://localhost:3000/api/register' \\\n  -H 'Accept: */*' \\\n  -H 'Accept-Language: en-US,en;q=0.9' \\\n  -H 'Connection: keep-alive' \\\n  -H 'Content-Type: application/json' \\\n  -b 'sb-rsndmrfiszhwnnmghdue-auth-token=base64-eyJhY2Nlc3NfdG9rZW4iOiJleUpoYkdjaU9pSkZVekkxTmlJc0ltdHBaQ0k2SW1GaVpEWmlOVEJqTFRGaVpUUXRORFpsWVMxaU9Ea3pMVEF6WW1NeVlUZGpPRFprTkNJc0luUjVjQ0k2SWtwWFZDSjkuZXlKcGMzTWlPaUpvZEhSd2N6b3ZMM0p6Ym1SdGNtWnBjM3BvZDI1dWJXZG9aSFZsTG5OMWNHRmlZWE5sTG1OdkwyRjFkR2d2ZGpFaUxDSnpkV0lpT2lKaU5tVXdZbUZqWkMwM1l6RmxMVFJqWm1ZdFlUYzRaaTAxTTJNMk1HSm1PRFF4TWpZaUxDSmhkV1FpT2lKaGRYUm9aVzUwYVdOaGRHVmtJaXdpWlhod0lqb3hOemN3TkRJNE5EUTVMQ0pwWVhRaU9qRTNOekEwTWpRNE5Ea3NJbVZ0WVdsc0lqb2lZV1J0YVc1QVlYSnJkWE51WlhoMWN5NWpiMjBpTENKd2FHOXVaU0k2SWlJc0ltRndjRjl0WlhSaFpHRjBZU0k2ZXlKd2NtOTJhV1JsY2lJNkltVnRZV2xzSWl3aWNISnZkbWxrWlhKeklqcGJJbVZ0WVdsc0lsMTlMQ0oxYzJWeVgyMWxkR0ZrWVhSaElqcDdJbVZ0WVdsc1gzWmxjbWxtYVdWa0lqcDBjblZsZlN3aWNtOXNaU0k2SW1GMWRHaGxiblJwWTJGMFpXUWlMQ0poWVd3aU9pSmhZV3d4SWl3aVlXMXlJanBiZXlKdFpYUm9iMlFpT2lKd1lYTnpkMjl5WkNJc0luUnBiV1Z6ZEdGdGNDSTZNVGMzTURNeU5qZzRPSDFkTENKelpYTnphVzl1WDJsa0lqb2lZbU5pTmpBeU1Ea3RNV1EzWkMwME4yRmhMVGxtTWprdFpEVXdaRFV4Tm1SbU1ETmhJaXdpYVhOZllXNXZibmx0YjNWeklqcG1ZV3h6WlgwLmRtWVRiR2dpR2pFRVJINEk4WDhXRmhRV2FwcWhhWXBqbXhhZHEtYm15cl83ZFBPODNQT1JiNGd3Q1FmVlQ1djBjYWdqaUVzMWdHYnUxak9FNmJXaGR3IiwidG9rZW5fdHlwZSI6ImJlYXJlciIsImV4cGlyZXNfaW4iOjM2MDAsImV4cGlyZXNfYXQiOjE3NzA0Mjg0NDksInJlZnJlc2hfdG9rZW4iOiJmbWhvbzRybmJ0Z2IiLCJ1c2VyIjp7ImlkIjoiYjZlMGJhY2QtN2MxZS00Y2ZmLWE3OGYtNTNjNjBiZjg0MTI2IiwiYXVkIjoiYXV0aGVudGljYXRlZCIsInJvbGUiOiJhdXRoZW50aWNhdGVkIiwiZW1haWwiOiJhZG1pbkBhcmt1c25leHVzLmNvbSIsImVtYWlsX2NvbmZpcm1lZF9hdCI6IjIwMjYtMDEtMjRUMDI6MjM6MjIuMTQ4Nzc0WiIsInBob25lIjoiIiwiY29uZmlybWVkX2F0IjoiMjAyNi0wMS0yNFQwMjoyMzoyMi4xNDg3NzRaIiwibGFzdF9zaWduX2luX2F0IjoiMjAyNi0wMi0wNVQyMToyODowOC43MzAzMDJaIiwiYXBwX21ldGFkYXRhIjp7InByb3ZpZGVyIjoiZW1haWwiLCJwcm92aWRlcnMiOlsiZW1haWwiXX0sInVzZXJfbWV0YWRhdGEiOnsiZW1haWxfdmVyaWZpZWQiOnRydWV9LCJpZGVudGl0aWVzIjpbeyJpZGVudGl0eV9pZCI6ImU5NTc3NTQ4LTRjOTItNDE3NC1hNjExLWI5MzEzZThkMGIwOSIsImlkIjoiYjZlMGJhY2QtN2MxZS00Y2ZmLWE3OGYtNTNjNjBiZjg0MTI2IiwidXNlcl9pZCI6ImI2ZTBiYWNkLTdjMWUtNGNmZi1hNzhmLTUzYzYwYmY4NDEyNiIsImlkZW50aXR5X2RhdGEiOnsiZW1haWwiOiJhZG1pbkBhcmt1c25leHVzLmNvbSIsImVtYWlsX3ZlcmlmaWVkIjpmYWxzZSwicGhvbmVfdmVyaWZpZWQiOmZhbHNlLCJzdWIiOiJiNmUwYmFjZC03YzFlLTRjZmYtYTc4Zi01M2M2MGJmODQxMjYifSwicHJvdmlkZXIiOiJlbWFpbCIsImxhc3Rfc2lnbl9pbl9hdCI6IjIwMjYtMDEtMjRUMDI6MjM6MjIuMTQ0NTZaIiwiY3JlYXRlZF9hdCI6IjIwMjYtMDEtMjRUMDI6MjM6MjIuMTQ0NjJaIiwidXBkYXRlZF9hdCI6IjIwMjYtMDEtMjRUMDI6MjM6MjIuMTQ0NjJaIiwiZW1haWwiOiJhZG1pbkBhcmt1c25leHVzLmNvbSJ9XSwiY3JlYXRlZF9hdCI6IjIwMjYtMDEtMjRUMDI6MjM6MjIuMTMxODU2WiIsInVwZGF0ZWRfYXQiOiIyMDI2LTAyLTA3VDAwOjQwOjQ5LjkyMzA1M1oiLCJpc19hbm9ueW1vdXMiOmZhbHNlfX0' \\\n  -H 'Origin: http://localhost:3000' \\\n  -H 'Referer: http://localhost:3000/register' \\\n  -H 'Sec-Fetch-Dest: empty' \\\n  -H 'Sec-Fetch-Mode: cors' \\\n  -H 'Sec-Fetch-Site: same-origin' \\\n  -H 'User-Agent: Mozilla/5.0 (Macintosh; Intel Mac OS X 10_15_7) AppleWebKit/537.36 (KHTML, like Gecko) Chrome/145.0.0.0 Safari/537.36' \\\n  -H 'sec-ch-ua: \"Not:A-Brand\";v=\"99\", \"Google Chrome\";v=\"145\", \"Chromium\";v=\"145\"' \\\n  -H 'sec-ch-ua-mobile: ?0' \\\n  -H 'sec-ch-ua-platform: \"macOS\"' \\\n  --data-raw '{\"firstName\":\"User\",\"lastName\":\"test\",\"email\":\"user@test.com\",\"nationality\":\"Mexicana\",\"phone\":\"6461234567\",\"password\":\"test\"}'"
+      },
+      "response": []
+    },
+    {
+      "name": "register sad path invalid fields",
+      "event": [
+        {
+          "listen": "test",
+          "script": {
+            "exec": [
+              "pm.test(\"invalid format in password field\", function () {",
+              "    pm.response.to.have.status(400);",
+              "});",
+              ""
+            ],
+            "type": "text/javascript",
+            "packages": {},
+            "requests": {}
+          }
+        }
+      ],
+      "request": {
+        "method": "POST",
+        "header": [
+          {
+            "key": "Accept",
+            "value": "*/*"
+          },
+          {
+            "key": "Accept-Language",
+            "value": "en-US,en;q=0.9"
+          },
+          {
+            "key": "Connection",
+            "value": "keep-alive"
+          },
+          {
+            "key": "Content-Type",
+            "value": "application/json"
+          },
+          {
+            "key": "Origin",
+            "value": "http://localhost:3000"
+          },
+          {
+            "key": "Referer",
+            "value": "http://localhost:3000/register"
+          },
+          {
+            "key": "Sec-Fetch-Dest",
+            "value": "empty"
+          },
+          {
+            "key": "Sec-Fetch-Mode",
+            "value": "cors"
+          },
+          {
+            "key": "Sec-Fetch-Site",
+            "value": "same-origin"
+          },
+          {
+            "key": "User-Agent",
+            "value": "Mozilla/5.0 (Macintosh; Intel Mac OS X 10_15_7) AppleWebKit/537.36 (KHTML, like Gecko) Chrome/145.0.0.0 Safari/537.36"
+          },
+          {
+            "key": "sec-ch-ua",
+            "value": "\"Not:A-Brand\";v=\"99\", \"Google Chrome\";v=\"145\", \"Chromium\";v=\"145\""
+          },
+          {
+            "key": "sec-ch-ua-mobile",
+            "value": "?0"
+          },
+          {
+            "key": "sec-ch-ua-platform",
+            "value": "\"macOS\""
+          },
+          {
+            "key": "Cookie",
+            "value": "sb-rsndmrfiszhwnnmghdue-auth-token=base64-eyJhY2Nlc3NfdG9rZW4iOiJleUpoYkdjaU9pSkZVekkxTmlJc0ltdHBaQ0k2SW1GaVpEWmlOVEJqTFRGaVpUUXRORFpsWVMxaU9Ea3pMVEF6WW1NeVlUZGpPRFprTkNJc0luUjVjQ0k2SWtwWFZDSjkuZXlKcGMzTWlPaUpvZEhSd2N6b3ZMM0p6Ym1SdGNtWnBjM3BvZDI1dWJXZG9aSFZsTG5OMWNHRmlZWE5sTG1OdkwyRjFkR2d2ZGpFaUxDSnpkV0lpT2lKaU5tVXdZbUZqWkMwM1l6RmxMVFJqWm1ZdFlUYzRaaTAxTTJNMk1HSm1PRFF4TWpZaUxDSmhkV1FpT2lKaGRYUm9aVzUwYVdOaGRHVmtJaXdpWlhod0lqb3hOemN3TkRJNE5EUTVMQ0pwWVhRaU9qRTNOekEwTWpRNE5Ea3NJbVZ0WVdsc0lqb2lZV1J0YVc1QVlYSnJkWE51WlhoMWN5NWpiMjBpTENKd2FHOXVaU0k2SWlJc0ltRndjRjl0WlhSaFpHRjBZU0k2ZXlKd2NtOTJhV1JsY2lJNkltVnRZV2xzSWl3aWNISnZkbWxrWlhKeklqcGJJbVZ0WVdsc0lsMTlMQ0oxYzJWeVgyMWxkR0ZrWVhSaElqcDdJbVZ0WVdsc1gzWmxjbWxtYVdWa0lqcDBjblZsZlN3aWNtOXNaU0k2SW1GMWRHaGxiblJwWTJGMFpXUWlMQ0poWVd3aU9pSmhZV3d4SWl3aVlXMXlJanBiZXlKdFpYUm9iMlFpT2lKd1lYTnpkMjl5WkNJc0luUnBiV1Z6ZEdGdGNDSTZNVGMzTURNeU5qZzRPSDFkTENKelpYTnphVzl1WDJsa0lqb2lZbU5pTmpBeU1Ea3RNV1EzWkMwME4yRmhMVGxtTWprdFpEVXdaRFV4Tm1SbU1ETmhJaXdpYVhOZllXNXZibmx0YjNWeklqcG1ZV3h6WlgwLmRtWVRiR2dpR2pFRVJINEk4WDhXRmhRV2FwcWhhWXBqbXhhZHEtYm15cl83ZFBPODNQT1JiNGd3Q1FmVlQ1djBjYWdqaUVzMWdHYnUxak9FNmJXaGR3IiwidG9rZW5fdHlwZSI6ImJlYXJlciIsImV4cGlyZXNfaW4iOjM2MDAsImV4cGlyZXNfYXQiOjE3NzA0Mjg0NDksInJlZnJlc2hfdG9rZW4iOiJmbWhvbzRybmJ0Z2IiLCJ1c2VyIjp7ImlkIjoiYjZlMGJhY2QtN2MxZS00Y2ZmLWE3OGYtNTNjNjBiZjg0MTI2IiwiYXVkIjoiYXV0aGVudGljYXRlZCIsInJvbGUiOiJhdXRoZW50aWNhdGVkIiwiZW1haWwiOiJhZG1pbkBhcmt1c25leHVzLmNvbSIsImVtYWlsX2NvbmZpcm1lZF9hdCI6IjIwMjYtMDEtMjRUMDI6MjM6MjIuMTQ4Nzc0WiIsInBob25lIjoiIiwiY29uZmlybWVkX2F0IjoiMjAyNi0wMS0yNFQwMjoyMzoyMi4xNDg3NzRaIiwibGFzdF9zaWduX2luX2F0IjoiMjAyNi0wMi0wNVQyMToyODowOC43MzAzMDJaIiwiYXBwX21ldGFkYXRhIjp7InByb3ZpZGVyIjoiZW1haWwiLCJwcm92aWRlcnMiOlsiZW1haWwiXX0sInVzZXJfbWV0YWRhdGEiOnsiZW1haWxfdmVyaWZpZWQiOnRydWV9LCJpZGVudGl0aWVzIjpbeyJpZGVudGl0eV9pZCI6ImU5NTc3NTQ4LTRjOTItNDE3NC1hNjExLWI5MzEzZThkMGIwOSIsImlkIjoiYjZlMGJhY2QtN2MxZS00Y2ZmLWE3OGYtNTNjNjBiZjg0MTI2IiwidXNlcl9pZCI6ImI2ZTBiYWNkLTdjMWUtNGNmZi1hNzhmLTUzYzYwYmY4NDEyNiIsImlkZW50aXR5X2RhdGEiOnsiZW1haWwiOiJhZG1pbkBhcmt1c25leHVzLmNvbSIsImVtYWlsX3ZlcmlmaWVkIjpmYWxzZSwicGhvbmVfdmVyaWZpZWQiOmZhbHNlLCJzdWIiOiJiNmUwYmFjZC03YzFlLTRjZmYtYTc4Zi01M2M2MGJmODQxMjYifSwicHJvdmlkZXIiOiJlbWFpbCIsImxhc3Rfc2lnbl9pbl9hdCI6IjIwMjYtMDEtMjRUMDI6MjM6MjIuMTQ0NTZaIiwiY3JlYXRlZF9hdCI6IjIwMjYtMDEtMjRUMDI6MjM6MjIuMTQ0NjJaIiwidXBkYXRlZF9hdCI6IjIwMjYtMDEtMjRUMDI6MjM6MjIuMTQ0NjJaIiwiZW1haWwiOiJhZG1pbkBhcmt1c25leHVzLmNvbSJ9XSwiY3JlYXRlZF9hdCI6IjIwMjYtMDEtMjRUMDI6MjM6MjIuMTMxODU2WiIsInVwZGF0ZWRfYXQiOiIyMDI2LTAyLTA3VDAwOjQwOjQ5LjkyMzA1M1oiLCJpc19hbm9ueW1vdXMiOmZhbHNlfX0"
+          }
+        ],
+        "body": {
+          "mode": "raw",
+          "raw": "{\n    \"firstName\":\"123\",\n    \"lastName\":\"123\",\n    \"email\":\"user2@test.com\",\n    \"nationality\":\"123\",\n    \"phone\":\"test\",\n    \"password\":123\n}",
+          "options": {
+            "raw": {
+              "language": "json"
+            }
+          }
+        },
+        "url": {
+          "raw": "{{url}}/api/register",
+          "host": [
+            "{{url}}"
+          ],
+          "path": [
+            "api",
+            "register"
+          ]
+        },
+        "description": "Generated from cURL: curl 'http://localhost:3000/api/register' \\\n  -H 'Accept: */*' \\\n  -H 'Accept-Language: en-US,en;q=0.9' \\\n  -H 'Connection: keep-alive' \\\n  -H 'Content-Type: application/json' \\\n  -b 'sb-rsndmrfiszhwnnmghdue-auth-token=base64-eyJhY2Nlc3NfdG9rZW4iOiJleUpoYkdjaU9pSkZVekkxTmlJc0ltdHBaQ0k2SW1GaVpEWmlOVEJqTFRGaVpUUXRORFpsWVMxaU9Ea3pMVEF6WW1NeVlUZGpPRFprTkNJc0luUjVjQ0k2SWtwWFZDSjkuZXlKcGMzTWlPaUpvZEhSd2N6b3ZMM0p6Ym1SdGNtWnBjM3BvZDI1dWJXZG9aSFZsTG5OMWNHRmlZWE5sTG1OdkwyRjFkR2d2ZGpFaUxDSnpkV0lpT2lKaU5tVXdZbUZqWkMwM1l6RmxMVFJqWm1ZdFlUYzRaaTAxTTJNMk1HSm1PRFF4TWpZaUxDSmhkV1FpT2lKaGRYUm9aVzUwYVdOaGRHVmtJaXdpWlhod0lqb3hOemN3TkRJNE5EUTVMQ0pwWVhRaU9qRTNOekEwTWpRNE5Ea3NJbVZ0WVdsc0lqb2lZV1J0YVc1QVlYSnJkWE51WlhoMWN5NWpiMjBpTENKd2FHOXVaU0k2SWlJc0ltRndjRjl0WlhSaFpHRjBZU0k2ZXlKd2NtOTJhV1JsY2lJNkltVnRZV2xzSWl3aWNISnZkbWxrWlhKeklqcGJJbVZ0WVdsc0lsMTlMQ0oxYzJWeVgyMWxkR0ZrWVhSaElqcDdJbVZ0WVdsc1gzWmxjbWxtYVdWa0lqcDBjblZsZlN3aWNtOXNaU0k2SW1GMWRHaGxiblJwWTJGMFpXUWlMQ0poWVd3aU9pSmhZV3d4SWl3aVlXMXlJanBiZXlKdFpYUm9iMlFpT2lKd1lYTnpkMjl5WkNJc0luUnBiV1Z6ZEdGdGNDSTZNVGMzTURNeU5qZzRPSDFkTENKelpYTnphVzl1WDJsa0lqb2lZbU5pTmpBeU1Ea3RNV1EzWkMwME4yRmhMVGxtTWprdFpEVXdaRFV4Tm1SbU1ETmhJaXdpYVhOZllXNXZibmx0YjNWeklqcG1ZV3h6WlgwLmRtWVRiR2dpR2pFRVJINEk4WDhXRmhRV2FwcWhhWXBqbXhhZHEtYm15cl83ZFBPODNQT1JiNGd3Q1FmVlQ1djBjYWdqaUVzMWdHYnUxak9FNmJXaGR3IiwidG9rZW5fdHlwZSI6ImJlYXJlciIsImV4cGlyZXNfaW4iOjM2MDAsImV4cGlyZXNfYXQiOjE3NzA0Mjg0NDksInJlZnJlc2hfdG9rZW4iOiJmbWhvbzRybmJ0Z2IiLCJ1c2VyIjp7ImlkIjoiYjZlMGJhY2QtN2MxZS00Y2ZmLWE3OGYtNTNjNjBiZjg0MTI2IiwiYXVkIjoiYXV0aGVudGljYXRlZCIsInJvbGUiOiJhdXRoZW50aWNhdGVkIiwiZW1haWwiOiJhZG1pbkBhcmt1c25leHVzLmNvbSIsImVtYWlsX2NvbmZpcm1lZF9hdCI6IjIwMjYtMDEtMjRUMDI6MjM6MjIuMTQ4Nzc0WiIsInBob25lIjoiIiwiY29uZmlybWVkX2F0IjoiMjAyNi0wMS0yNFQwMjoyMzoyMi4xNDg3NzRaIiwibGFzdF9zaWduX2luX2F0IjoiMjAyNi0wMi0wNVQyMToyODowOC43MzAzMDJaIiwiYXBwX21ldGFkYXRhIjp7InByb3ZpZGVyIjoiZW1haWwiLCJwcm92aWRlcnMiOlsiZW1haWwiXX0sInVzZXJfbWV0YWRhdGEiOnsiZW1haWxfdmVyaWZpZWQiOnRydWV9LCJpZGVudGl0aWVzIjpbeyJpZGVudGl0eV9pZCI6ImU5NTc3NTQ4LTRjOTItNDE3NC1hNjExLWI5MzEzZThkMGIwOSIsImlkIjoiYjZlMGJhY2QtN2MxZS00Y2ZmLWE3OGYtNTNjNjBiZjg0MTI2IiwidXNlcl9pZCI6ImI2ZTBiYWNkLTdjMWUtNGNmZi1hNzhmLTUzYzYwYmY4NDEyNiIsImlkZW50aXR5X2RhdGEiOnsiZW1haWwiOiJhZG1pbkBhcmt1c25leHVzLmNvbSIsImVtYWlsX3ZlcmlmaWVkIjpmYWxzZSwicGhvbmVfdmVyaWZpZWQiOmZhbHNlLCJzdWIiOiJiNmUwYmFjZC03YzFlLTRjZmYtYTc4Zi01M2M2MGJmODQxMjYifSwicHJvdmlkZXIiOiJlbWFpbCIsImxhc3Rfc2lnbl9pbl9hdCI6IjIwMjYtMDEtMjRUMDI6MjM6MjIuMTQ0NTZaIiwiY3JlYXRlZF9hdCI6IjIwMjYtMDEtMjRUMDI6MjM6MjIuMTQ0NjJaIiwidXBkYXRlZF9hdCI6IjIwMjYtMDEtMjRUMDI6MjM6MjIuMTQ0NjJaIiwiZW1haWwiOiJhZG1pbkBhcmt1c25leHVzLmNvbSJ9XSwiY3JlYXRlZF9hdCI6IjIwMjYtMDEtMjRUMDI6MjM6MjIuMTMxODU2WiIsInVwZGF0ZWRfYXQiOiIyMDI2LTAyLTA3VDAwOjQwOjQ5LjkyMzA1M1oiLCJpc19hbm9ueW1vdXMiOmZhbHNlfX0' \\\n  -H 'Origin: http://localhost:3000' \\\n  -H 'Referer: http://localhost:3000/register' \\\n  -H 'Sec-Fetch-Dest: empty' \\\n  -H 'Sec-Fetch-Mode: cors' \\\n  -H 'Sec-Fetch-Site: same-origin' \\\n  -H 'User-Agent: Mozilla/5.0 (Macintosh; Intel Mac OS X 10_15_7) AppleWebKit/537.36 (KHTML, like Gecko) Chrome/145.0.0.0 Safari/537.36' \\\n  -H 'sec-ch-ua: \"Not:A-Brand\";v=\"99\", \"Google Chrome\";v=\"145\", \"Chromium\";v=\"145\"' \\\n  -H 'sec-ch-ua-mobile: ?0' \\\n  -H 'sec-ch-ua-platform: \"macOS\"' \\\n  --data-raw '{\"firstName\":\"User\",\"lastName\":\"test\",\"email\":\"user@test.com\",\"nationality\":\"Mexicana\",\"phone\":\"6461234567\",\"password\":\"test\"}'"
+      },
+      "response": []
+    }
+  ]
+}
